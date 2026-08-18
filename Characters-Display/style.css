@@ -1,0 +1,145 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+}
+
+*::selection{
+    color: rgb(238, 225, 155);
+    background-color: black;
+}
+
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: rgb(238, 225, 155);
+    overflow: hidden;
+}
+
+#nav{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 30px;
+
+}
+
+#nav-part1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#nav-part1 h3 {
+    font-size: 17px;
+    border: 2px solid black;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 50px;
+}
+#nav-part1 i {
+    font-size: 16px;
+    border: 2px solid black;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-radius: 50px;
+}
+
+#nav-part2 h1{
+    font-weight: 500;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+#nav button{
+    padding: 7px 12px;
+    border-radius: 50px;
+    border: 1.5px solid black;
+    font-size: 16px;
+    font-weight: 600;
+    background-color:rgba(0, 0, 0, 0) ;
+}
+
+.nav-part3 #btn2{
+    color:rgb(238, 225, 155);
+    background-color:rgba(0, 0, 0, 0.995) ;
+    border: none;
+}
+
+/* --- FIXED BACKGROUND TEXT --- */
+#main>h1 {
+    /* Use viewport width (vw) so the text scales with the screen */
+    font-size: 13vw; 
+    text-transform: uppercase;
+    position: absolute;
+    top: 55%; /* Pushed down slightly to balance with the nav */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: left;
+    padding-left: 4vw; /* Responsive padding instead of fixed 10px */
+    line-height: 0.85; /* Tighter line height for that modern, stacked look */
+    z-index: 1; /* Ensures text stays behind the cards */
+}
+
+/* --- FIXED CARD DECK --- */
+/* 1. Center the deck container */
+#card-deck {
+    position: absolute;
+    top: 50%; /* Moved down from 30% to stop top clipping */
+    left: 75%; /* Shifted slightly left from 80% so right cards don't clip */
+    transform: translate(-50%, -50%);
+    width: 320px; /* Scaled down slightly to fit better on standard screens */
+    height: 420px;
+    z-index: 10;
+}
+
+/* 2. Setup the cards */
+#card-deck img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    
+    /* The anchor point: Keeps the bottoms glued together while the tops fan out */
+    transform-origin: bottom center; 
+    transition: all 0.4s ease-out; /* Smooth transition for everything */
+}
+
+/* 3. Base State: A slightly messy, closed stack of cards */
+#img1 { transform: rotate(-20deg); }
+#img2 { transform: rotate(-10deg); }
+#img3 { transform: rotate(0deg); }
+#img4 { transform: rotate(10deg); }
+
+/* 4. Deck Hover (The Fan): Spread them purely using angles */
+#card-deck:hover #img1 { transform: rotate(-25deg); }
+#card-deck:hover #img2 { transform: rotate(-15deg); }
+#card-deck:hover #img3 { transform: rotate(5deg); }
+#card-deck:hover #img4 { transform: rotate(15deg); }
+
+/* 5. Individual Card Hover (The Pop): Pull the specific card out of the fan */
+#card-deck:hover #img1:hover { transform: rotate(-25deg) translateY(-40px) scale(1.05); z-index: 100; filter: brightness(1.15); }
+#card-deck:hover #img2:hover { transform: rotate(-15deg) translateY(-40px) scale(1.05); z-index: 100; filter: brightness(1.15); }
+#card-deck:hover #img3:hover { transform: rotate(5deg) translateY(-40px) scale(1.05); z-index: 100; filter: brightness(1.15); }
+#card-deck:hover #img4:hover { transform: rotate(15deg) translateY(-40px) scale(1.05); z-index: 100; filter: brightness(1.15); }
+#btm-lft{
+    position: absolute;
+    bottom: 5%;
+    left: 3%;
+    font-weight: 400;
+    font-size: 17px;
+}
+
+

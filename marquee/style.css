@@ -1,0 +1,38 @@
+html,body{
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgb(50, 50, 50);
+}
+
+.marquee-wrapper{
+    height: 40vh;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+}
+
+.marquee-track{
+    height: 100%;
+    width: 100%;
+    /* background-color: blue; */
+    flex-shrink: 0;
+    animation: marquee 5.3s linear infinite;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.marquee-track img{
+    height: 90%;
+    object-fit: cover;
+}
+
+@keyframes marquee{
+    from{
+        transform: translateX(0%);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
