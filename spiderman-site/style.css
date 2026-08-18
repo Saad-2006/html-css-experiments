@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+h1, h2, span{
+    font-family: "Google Sans", sans-serif;
+}
+h3, h4, p{
+    font-family: "Lato", sans-serif;
+}
+
+.landing-page{
+    height: 120vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: blue
+}
+
+.top-section{
+    height: 55%;
+    width: 100%;
+    background-color: #fd1c00
+}
+
+.top-section nav{
+    height: 35%;
+    width: 100%;
+    padding: 0 2rem;
+}
+
+.top-section nav .nav-left{
+    height: 100%;
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    justify-content: center;
+    color: whitesmoke;
+}
+
+.nav-links{
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.nav-links::before{
+    content: "";
+    height: 10%;
+    width: 2%;
+    background-color: whitesmoke;
+    transition: width 0.5s ease-out;
+}
+
+.nav-links:hover::before{
+    width: 3%;
+    transform-origin: left;
+}
+
+.nav-links h3{
+    font-size: 1.4rem;
+
+}
+
+.top-section nav .nav-right{
+    height: 100%;
+    width: 35%;
+}
+
+
+
+.top-section .heading{
+    height: 65%;
+    width: 100%;
+    display: flex;
+    align-items: end;
+}
+
+.top-section .heading h1{
+   font-size: 10rem;
+   color: whitesmoke;
+   font-weight: 500;
+   line-height: 1;
+}
+
+.bottom-section{
+    height: 45%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.bottom-section img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    animation: landing-image 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    object-position: center 30%;
+}
+
+@keyframes landing-image {
+    from{
+        scale: 1.8;
+    }
+    to{
+        scale: 1;
+    }
+}
+
+.list-page{
+    height: 120vh;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    background-color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.list-div{
+    display: flex;
+    height: 25vh;
+    width: 100%;
+    /* background-color: blue; */
+    transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+    border-top: 2px solid rgb(95, 94, 94);
+}
+
+
+.list-number{
+    height: 100%;
+    width: 55%;
+    /* background-color: aqua; */
+    display: flex;
+    align-items: center;
+}
+
+.list-number h2{
+    font-size: 12rem;
+    line-height: 0.7;
+    font-weight: 450;
+    letter-spacing: -0.7rem;
+}
+
+.list-info{
+    height: 100%;
+    width: 45%;
+    /* background-color: chocolate; */
+    display: flex;
+    padding: 1rem 0.5rem;
+}
+
+.list-info .pic{
+    height: 90%;
+    width: 55%;
+    /* background-color: #fd1c00; */
+    display: flex;
+    overflow: hidden;
+    gap: 2rem;
+}
+
+.pic img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transform: translateY(120%);
+    transition: transform 0.4s cubic-bezier(0.455, 0.03, 0.515, 0.955);
+    object-position: 20% 20% ;
+}
+
+.list-div:hover .pic img{
+    transform: translateY(0%);
+}
+
+.list-div:hover{
+    background-color: #fd1c00;
+    color: whitesmoke;
+}
+
+.list-info .content{
+    height: 100%;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.content p{
+    font-size: 1rem;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.content h2{
+    font-size: 1.5rem;
+    font-weight: 400;
+    text-decoration: underline;
+}
+
+
+.marquee{
+    height: 40vh;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    padding: 2rem 0;
+    background-color: whitesmoke;
+}
+
+.marquee-track{
+    height: 100%;
+    width: 100%;
+    /* background-color: blue; */
+    flex-shrink: 0;
+    animation: marquee 7s linear infinite;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.marquee-track img{
+    height: 100%;
+    width: calc(100%/6);
+    object-fit: cover;
+    object-position: 20% 20% ;
+}
+
+@keyframes marquee{
+    from{
+        transform: translateX(0%);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
+
+
+.footer{
+    height: 100vh;
+    width: 100%;
+    background-color: whitesmoke;
+    padding: 2rem 2rem;
+    overflow: hidden;
+
+}
+
+.footer-top{
+    height: 65%;
+    width: 100%;
+    /* background-color: #fd1c00; */
+    display: flex;
+    justify-content: end;
+    gap: 2rem;
+    padding: 1.2rem 0.2rem;
+}
+
+.top-div{
+    height: 100%;
+    width: 35%;
+}
+.footer-image {
+    height: 75%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.top-div .footer-image img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    filter: saturate(0);
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.footer-image:hover img{
+    scale: 1.25;
+    filter: saturate(100%);
+}
+
+.footer-description{
+    height: 25%;
+    width: 100%;
+    display: flex;
+    align-items: end;
+
+}
+
+.footer-description p{
+    font-size: 1rem;
+    width: 35ch;
+}
+
+.footer-bottom{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.footer-bottom h2{
+    font-size: 28rem;
+    transition: color 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+}
+
+.footer-bottom:hover h2{
+    color: #fd1c00;
+}
